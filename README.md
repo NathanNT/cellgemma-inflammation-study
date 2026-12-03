@@ -2,7 +2,7 @@
 
 [Read the research manuscript (PDF)](paper/CellGemma_inflammation_study.pdf) · [Editable manuscript](paper/manuscript.html) · [Two exact model inputs for one donor](example)
 
-This independent secondary analysis asks whether CellGemma can distinguish two inflammatory signals, rank candidate compounds, and recover the average molecular response of a treated joint. It was prepared for scientific review. Page 5 of the manuscript asks the CellGemma team for a reproducible scoring convention and an independent validation experiment.
+This independent secondary analysis asks whether CellGemma can distinguish two inflammatory signals, rank candidate compounds, and recover the average molecular response of a treated joint. It was prepared for scientific review. Page 6 of the manuscript asks the CellGemma team for a reproducible scoring convention and an independent validation experiment.
 
 | What was predicted? | Independent biological units | Result |
 |---|---|---|
