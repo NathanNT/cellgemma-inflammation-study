@@ -54,6 +54,14 @@ python example/replay_prompts.py /path/to/local/checkpoint
 
 The [CellGemma technical report](https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf) and [model card](https://huggingface.co/google/cellgemma-e4b) describe residual generation and the expression decoders. The sources for the measured RNA results are the [IL-17A/F cultures](https://pmc.ncbi.nlm.nih.gov/articles/PMC8153485/), [OP3 blood screen](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE279945), [corticosteroid study](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE112101), [source skin cohort](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE171012), [placebo-controlled skin cohort](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE201827) and [synovial biopsies](https://pmc.ncbi.nlm.nih.gov/articles/PMC12587550/). The culture-to-culture calibrations used [GSE24767](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE24767) and [GSE171170](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE171170).
 
+### Further reading
+
+Three other independent evaluations of CellGemma appeared in the same week. This study did not draw on them, and their results have not been verified here.
+
+- [cellgemma-bench](https://github.com/ZhaojieC/cellgemma-bench), by Z. Chai and G. E. Karniadakis. A reader for the model's sampled gene lists and a small benchmark against directions reported in the literature.
+- [cellgemma-audit](https://github.com/longswordinhand/cellgemma-audit), by Guo. A pre-registered audit of pathway predictions for drug and cell pairs inside and outside the fine-tuning data.
+- [CellGemma-StressTest](https://github.com/LEEGIYEONG/CellGemma-StressTest), by LEEGIYEONG. A toolkit and pilot comparing predictions with a mean-shift baseline.
+
 ### Build the PDF
 
 ```sh
