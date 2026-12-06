@@ -7,7 +7,8 @@ This independent secondary analysis evaluates whether CellGemma can distinguish 
 | What was predicted? | Independent biological units | Result |
 |---|---|---|
 | Which cytokine leads to higher IL6 RNA? | 6 cartilage and 6 synovial fibroblast donors with knee osteoarthritis | Measurements favored IL-17A over IL-17F in 12/12. The targeted score favored IL-17F in 12/12. |
-| Which of two genes rises under one corticosteroid? | 4 blood donors, 12 markers | 52.1% for a short free generation and 82.9% for the targeted score adjusted for vehicle at six hours. Six markers were selected for a known steroid response. |
+| Which gene activations or compounds lower inflammatory signals most? Rankings sealed before unblinding. | 2 blood donors for 24 genes, 3 blood donors for 24 and 138 compounds, one activated lot for 24 compounds | Rank agreement with measurements between −0.13 and +0.05. A simple control reached −0.02 to +0.26. |
+| Which of two genes rises under one corticosteroid? | 4 blood donors, 12 markers | 52.1% for a short free generation and 82.9% for the targeted score adjusted for vehicle at six hours. A rule from the known mechanism reaches 96.4%. Six markers were selected for a known steroid response. |
 | Which of two compounds produces a larger mean change in six inflammatory RNAs? | 138 compounds, 3 CD4 donors | The full-text readout ordered 49.5% of pairs correctly. Random ordering gives 50%. |
 | Which of two genes changes more after 12 weeks of secukinumab? | 7 paired joint biopsies, scored on the group mean | 53.7% for the targeted score given an empirical skin reference, 60.3% for directly reading the two input lists and 71.2% for the numerical response in the 12-person source skin cohort. |
 
@@ -23,7 +24,7 @@ From the repository root, using Python 3.11 or later:
 python verify.py
 ```
 
-This standard-library script checks the reported culture, blood and biopsy comparisons from the recorded measurements and scores. It also recovers the P226 result from the two model output files.
+This standard-library script checks the reported culture, blood and biopsy comparisons from the recorded measurements and scores. It rebuilds the three sealed ranking files and checks their SHA-256 digests, then recalculates the sealed-screen results, the corticosteroid settings and the IL-17A free generation. It also recovers the P226 result from the two model output files.
 
 ```sh
 python -m pip install numpy
@@ -45,6 +46,11 @@ python example/replay_prompts.py /path/to/local/checkpoint
 | [joint_culture.csv](data/joint_culture.csv) | 672 rows, 12 donors × 56 genes. HAC means articular chondrocytes and SF means synovial fibroblasts. Observations are differences of log1p counts normalized to 10,000 coding-gene counts per sample. Score units are conditional log-probability differences. |
 | [op3_predictions.csv](data/op3_predictions.csv) | 2,484 rows, 138 compounds × 3 donors × 6 genes. Includes fixed compound split, measured change and four held-out predictions. RNA changes use log2(1 + normalized abundance), scaled to a library size of 1,543 within the measured overlap. DMSO controls are matched by donor, plate and row. |
 | [OP3 generations](data/op3_generations.csv.gz) and [gene vocabulary](data/op3_vocabulary.txt) | Signed free-text outputs capped at 512 tokens, with token lengths and whether each output finished. The regression uses the documented vocabulary and treats positive and negative lists separately. |
+| [sealed_gene_screen.csv](data/sealed_gene_screen.csv) | 24 gene activations. Sealed model score (lower means a stronger preference for a fall in TNF), baseline co-expression with TNF, and measured guide enrichment in the TNF-high versus TNF-low fraction for each of two blood donors and their mean. |
+| [sealed_compound_screens.csv](data/sealed_compound_screens.csv) | 138 compounds, of which 24 form the primary panel. Sealed model score (lower means a larger predicted fall), mechanism control (higher means higher priority), mean change of seven RNAs versus DMSO in OP3 with the number of donors evaluable, and the same seven-RNA change in D-SPIN for the primary panel. |
+| [seals.json](data/seals.json) | SHA-256 digest of each sealed ranking file, the protocol digest, the model revision and the local time of sealing. Timestamps are local and have no third-party record. |
+| [steroid_settings.csv](data/steroid_settings.csv) | 4 donors × 12 markers at six hours. Observed change, mechanism rule, other donors’ response and six readout settings that differ from the targeted score by one setting each. |
+| [il17a_free_generation.csv](data/il17a_free_generation.csv) | 12 donors, IL-17A versus vehicle. Rank agreement on 24 markers for free generation decoded with the Parse decoder, the Parse reference alone, the targeted score and the other donors’ measurements, with token counts. Per-donor summaries; none of the generations ended naturally. |
 | [steroid_predictions.csv](data/steroid_predictions.csv) | 4 donors × 12 markers × 2 time points. Observed change in log2(CPM + 0.5), compared with a short free-generation score, a vehicle-adjusted targeted score, a mechanism rule and the other donors’ response. |
 | [clinical_group.csv](data/clinical_group.csv) | Scores with active treatment and without treatment, numerical reference shifts, input-list ranks and observed mean response by gene. Rank 1,001 indicates absence from the corresponding list. Repeated observed values across references refer to the same samples. |
 | [clinical_followup.csv](data/clinical_followup.csv) | Paired expression change for each measured marker in 38 treated and 24 placebo skin participants and 7 treated joint participants. Skin means are placebo-adjusted at group level. Joint measurements have no placebo arm. Identifiers are study codes from the source records. |
